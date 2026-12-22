@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>ALOV HOME</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body{margin:0;font-family:"Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:#000;color:#fff}
+
+    /* NAV */
+    .nav-wrap{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent;}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+    .logo{display:flex;align-items:center;text-decoration:none;}
+    .logo img{height:60px;width:auto;object-fit:contain;display:block;}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{text-decoration:none;color:#fff;opacity:.95;font-weight:600;} /* text-shadow removed */
+    .menu a.active{opacity:1;border-bottom:2px solid #fff}
+    .cta{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.5);text-decoration:none;font-weight:700;color:#fff}
+    .hamb{display:none;cursor:pointer;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 10px;background:transparent}
+    .hamb span{display:block;width:22px;height:2px;background:#fff;margin:4px 0}
+    @media (max-width:780px){
+      .menu{display:none;position:fixed;inset:56px 12px auto 12px;background:rgba(0,0,0,.7);border-radius:14px;flex-direction:column;padding:12px}
+      .menu.open{display:flex}
+      .hamb{display:block}
+    }
+
+    /* Hero */
+    .yt-hero{position:relative;width:100%;height:100vh;background:#000;overflow:hidden}
+    .yt-hero .frame{position:relative;width:100%;height:100%}
+    .yt-carousel{position:absolute;inset:0;display:flex;height:100%;transition:transform .7s ease-in-out}
+    .yt-slide{min-width:100%;height:100%;position:relative;display:block;background:#000}
+    .yt-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(105%);z-index:0;}
+    .yt-gradient{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15)0%,rgba(0,0,0,.45)100%);pointer-events:none;z-index:1;}
+    .yt-caption{font-weight:300;position:absolute;left:40px;bottom:40px;z-index:3;color:#fff;font-size:1.35rem;text-shadow:0 2px 8px rgba(0,0,0,.8);max-width:85%;}
+    .yt-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:none;background:rgba(255,255,255,.7);font-size:22px;cursor:pointer;z-index:6;}
+    .yt-btn:hover{background:#fff}
+    .yt-btn.prev{left:14px}
+    .yt-btn.next{right:14px}
+  
+/* --- Unified top-nav: left-fixed logo, centered menu --- */
+.top-nav{
+  position: fixed; top: 0; left: 0; right: 0; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.6); backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.06); z-index: 1000;
+}
+.top-nav .logo{ position: absolute; left: 20px; display:flex; align-items:center; }
+.top-nav .logo img{ height: 40px; width: auto; display:block; }
+.nav-center{ display: flex; gap: 28px; align-items: center; }
+
+@media (max-width: 768px){
+  .top-nav{ height: 56px; }
+  .top-nav .logo img{ height: 34px; }
+  .nav-center{ gap: 18px; }
+}
+/* optional spacer to prevent content from hiding under fixed nav */
+.page-offset{ height: 64px; }
+@media (max-width: 768px){ .page-offset{ height: 56px; } }
+
+
+/* --- Nav fix: keep logo visible above slideshow --- */
+.top-nav{ z-index: 4000 !important; }
+.top-nav .logo img{ display:block; height:40px; width:auto; }
+
+/* --- Banner height override --- */
+.yt-hero{ height: clamp(300px, 55vh, 600px) !important; }
+.yt-slide img{ width:100%; height:100%; object-fit: cover !important; }
+
+
+/* nav fix ensure */
+.top-nav{ z-index: 4000 !important; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(6px); }
+
+
+/* banner ensure */
+.yt-hero{ height: clamp(300px, 55vh, 600px) !important; }
+.yt-slide img{ width:100%; height:100%; object-fit: cover !important; }
+
+/* unified nav font */
+
+
+
+/* nav link unified with artists page font */
+.top-nav a,
+
+
+
+
+
+/* nav: left-fixed logo + centered menu */
+.top-nav{ display:flex; justify-content:center; }
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px; width:auto; display:block; }
+@media (max-width:768px){ .top-nav .logo img{ height:34px; } }
+
+
+/* force nav uppercase */
+.top-nav a,
+
+
+
+/* NAV: uppercase + bold + wider spacing + hover */
+.top-nav a,
+.top-nav a:visited,
+.top-nav a:active {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 700;                 /* bold */
+  color:#000 !important;
+  text-decoration:none !important;
+  text-transform: uppercase !important;
+  margin: 0 20px;                   /* wider spacing between items */
+  transition: all .2s ease-in-out;
+}
+.top-nav a:hover {
+  color:#555 !important;
+  text-decoration:none !important;
+  transform: scale(1.05);
+}
+.top-nav a.active {
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+}
+
+
+/* --- slideshow arrows: thin, no background --- */
+.yt-btn{
+  background:none !important;
+  border:none !important;
+  border-radius:0 !important;
+  color:#fff !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 12px !important;
+  line-height:1;
+  font-size:32px !important;
+}
+.yt-btn:hover{ color:#ccc !important; background:none !important; }
+
+/* --- nav center with left-fixed logo (override) --- */
+.top-nav{ display:flex !important; align-items:center !important; justify-content:center !important; position:fixed; top:0; left:0; right:0; }
+.top-nav .logo{ position:absolute !important; left:20px !important; display:flex; align-items:center; }
+
+
+/* --- NAV layout: left-fixed logo + centered equal menu --- */
+.top-nav{
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px; width:auto; display:block; }
+@media (max-width:768px){ .top-nav .logo img{ height:34px; } }
+.top-nav ul{
+  display:flex; list-style:none; margin:0; padding:0; width:60%;
+}
+.top-nav ul li{ flex:1; text-align:center; }
+
+/* --- NAV typography & hover --- */
+.top-nav a,
+.top-nav a:visited,
+.top-nav a:active{
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color:#000 !important;
+  text-decoration:none !important;
+  text-transform: uppercase !important;
+  transition: all .2s ease-in-out;
+}
+.top-nav a:hover{
+  color:#555 !important;
+  text-decoration:none !important;
+  transform: scale(1.05);
+}
+.top-nav a.active{
+  font-weight:800 !important;
+  text-decoration:underline !important;
+}
+/* prevent content underlap */
+.page-offset{ height:64px; }
+@media (max-width:768px){ .page-offset{ height:56px; } }
+
+
+/* === NAV HEIGHT & LAYOUT UNIFY (authoritative) === */
+.top-nav{
+  height:64px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  position:fixed; top:0; left:0; right:0;
+  background:rgba(255,255,255,0.85) !important;
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  padding:0 !important;
+  z-index:3000 !important;
+}
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px !important; width:auto; display:block; }
+.top-nav ul{ display:flex; list-style:none; margin:0; padding:0; width:60%; }
+.top-nav ul li{ flex:1; text-align:center; }
+
+.page-offset{ height:64px !important; }
+@media (max-width:768px){
+  .top-nav{ height:56px !important; }
+  .top-nav .logo img{ height:34px !important; }
+  .page-offset{ height:56px !important; }
+}
+
+/* === SLIDESHOW ARROWS: THIN, NO BACKGROUND (authoritative) === */
+.yt-btn{
+  background:none !important;
+  border:none !important;
+  border-radius:0 !important;
+  color:#fff !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 12px !important;
+  line-height:1;
+  font-size:32px !important;
+}
+.yt-btn:hover{ color:#ccc !important; background:none !important; }
+
+</style>
+<link rel="stylesheet" href="assets/alov.css?v=2">
+</head>
+
+<body class="home-page">
+  <div class="nav-wrap">
+    <nav class="top-nav">
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="ALOV Logo">
+  </a>
+  <ul>
+    <li><a href="artists.html">ARTISTS</a></li>
+    <li><a href="work.html">DISCOGRAPHY</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+<div class="page-offset"></div>
+  </div>
+
+  <section id="home" class="yt-hero">
+    <div class="frame">
+      <div class="yt-carousel">
+        <a class="yt-slide" href="https://youtu.be/FiZyR6yZ6d4" target="_blank" rel="noopener">
+          <img src="images/ost_main.jpg"
+               alt="Live Clip OST (Arranged)" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/FiZyR6yZ6d4/maxresdefault.jpg'">
+          <div class="yt-gradient"></div>
+          <div class="yt-caption">Live Clip OST (Arranged)</div>
+        </a>
+        <a class="yt-slide" href="https://youtu.be/iv_oXrGKxC4" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/iv_oXrGKxC4/hqdefault.jpg"
+               srcset="https://img.youtube.com/vi/iv_oXrGKxC4/maxresdefault.jpg 1280w,
+                       https://img.youtube.com/vi/iv_oXrGKxC4/sddefault.jpg 640w,
+                       https://img.youtube.com/vi/iv_oXrGKxC4/hqdefault.jpg 480w"
+               sizes="100vw"
+               alt="DANTE (김승준) - Only You (Official Music Video)">
+          <div class="yt-gradient"></div>
+          <div class="yt-caption">DANTE (김승준) - Only You (Official Music Video)</div>
+        </a>
+        <a class="yt-slide" href="https://youtu.be/-bJ6itvd__U" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/-bJ6itvd__U/hqdefault.jpg"
+               srcset="https://img.youtube.com/vi/-bJ6itvd__U/maxresdefault.jpg 1280w,
+                       https://img.youtube.com/vi/-bJ6itvd__U/sddefault.jpg 640w,
+                       https://img.youtube.com/vi/-bJ6itvd__U/hqdefault.jpg 480w"
+               sizes="100vw"
+               alt="LUMINOUS DAY ‘거꾸로 피는 꽃’ Official Live Clip">
+          <div class="yt-gradient"></div>
+          <div class="yt-caption">LUMINOUS DAY ‘거꾸로 피는 꽃’ Official Live Clip</div>
+        </a>
+      </div>
+      <button class="yt-btn prev">‹</button>
+      <button class="yt-btn next">›</button>
+    </div>
+  </section>
+<section id="filler" style="background:#F6F6F6; height:1000px; display:flex; align-items:center; justify-content:center;">
+  <h2 style="color:#010101; font-weight:400;">COMING SOON</h2>
+</section>
+
+  <script>
+    (function(){
+      const track=document.querySelector('.yt-carousel');
+      const slides=[...document.querySelectorAll('.yt-slide')];
+      const prev=document.querySelector('.yt-btn.prev');
+      const next=document.querySelector('.yt-btn.next');
+      if(!track||slides.length===0)return;
+      let index=0,timer=null,touchStartX=0,touchDeltaX=0;
+      const len=slides.length;
+      function updateUI(){track.style.transform=`translateX(-${index*100}%)`;}
+      function go(i){index=(i+len)%len;updateUI();restartAuto();}
+      function nextSlide(){go(index+1);}
+      function prevSlide(){go(index-1);}
+      function startAuto(){timer=setInterval(nextSlide,4500);}
+      function stopAuto(){clearInterval(timer);timer=null;}
+      function restartAuto(){stopAuto();startAuto();}
+      next.addEventListener('click',e=>{e.preventDefault();nextSlide();});
+      prev.addEventListener('click',e=>{e.preventDefault();prevSlide();});
+      track.addEventListener('mouseenter',stopAuto);
+      track.addEventListener('mouseleave',startAuto);
+      track.addEventListener('touchstart',e=>{stopAuto();touchStartX=e.touches[0].clientX;touchDeltaX=0;},{passive:true});
+      track.addEventListener('touchmove',e=>{touchDeltaX=e.touches[0].clientX-touchStartX;},{passive:true});
+      track.addEventListener('touchend',()=>{if(Math.abs(touchDeltaX)>50){touchDeltaX<0?nextSlide():prevSlide();}startAuto();});
+      updateUI();startAuto();
+    })();
+  </script>
+</body>
+</html>

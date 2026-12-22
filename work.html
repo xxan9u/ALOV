@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="fehELfWIvSP_iL1rEZZytL-I3iFsmLpAX0Dpp8fnTdo" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORK - ALOV</title>
+    <style>
+        /* 상단 네비게이션 */
+        .top-nav{
+            position:fixed; top:0; left:0; right:0; height:64px;
+            display:flex; align-items:center; justify-content:center; gap:28px;
+            padding:0 20px; background:rgba(255,255,255,.9);
+            backdrop-filter: blur(6px);
+            border-bottom:1px solid rgba(0,0,0,.06);
+            z-index:2000;
+        }
+        
+        .offset{ height:64px; }
+
+        /* 부드러운 스크롤 */
+        html { scroll-behavior: smooth; }
+
+        /* 페이지 페이드인 효과 */
+        @keyframes fadeUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to   { transform: translateY(0);     opacity: 1; }
+        }
+        .profile-container {
+            transform: translateY(50px);
+            opacity: 0;
+            animation: 1000ms ease fadeUp;
+            animation-fill-mode: forwards;
+            animation-delay: 300ms;
+        }
+
+        /* 페이지 제목 스타일 */
+        .page-title { color: #0D0D0D !important; margin-bottom: 10px; text-align: center; }
+
+        /* body 스타일 */
+        body { margin: 0; background-color: #f0f0f0; }
+
+        /* 프로필 컨테이너 스타일 */
+        .profile-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 70px;
+            margin: 20px auto;
+            max-width: 2000px;
+            width: 100%;
+            padding: 20px;
+            margin-top: 80px;
+            margin-bottom: 100px;
+        }
+
+        /* 아티스트 박스 스타일 */
+        .artist {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 0px;
+            overflow: hidden;
+            text-align: center;
+            background:#fff;
+        }
+
+        /* 아티스트 이미지 스타일 */
+        .artist img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* 호버 효과를 위한 오버레이 */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .artist:hover .overlay { opacity: 1; }
+
+        /* 링크 스타일 */
+        a { text-decoration: none; color: inherit; display: block; }
+
+        /* 섹션 스타일 */
+        section {
+            padding: 80px 20px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #F6F6F6;
+            background: #1E2D56;
+            margin-top: 20px;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1200px) {
+            .profile-container { gap: 40px; grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .profile-container { gap: 30px; grid-template-columns: 1fr; }
+        }
+    
+.logo img{height:40px;width:auto;display:block;object-fit:contain;}
+@media(max-width:768px){.logo img{height:34px}}
+
+
+/* nav link unified with artists page font */
+.top-nav a,
+
+
+
+
+
+/* nav: left-fixed logo + centered menu */
+.top-nav{ display:flex; justify-content:center; }
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px; width:auto; display:block; }
+@media (max-width:768px){ .top-nav .logo img{ height:34px; } }
+
+
+/* force nav uppercase */
+.top-nav a,
+
+
+
+/* NAV: uppercase + bold + wider spacing + hover */
+.top-nav a,
+.top-nav a:visited,
+.top-nav a:active {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 700;                 /* bold */
+  color:#000 !important;
+  text-decoration:none !important;
+  text-transform: uppercase !important;
+  margin: 0 20px;                   /* wider spacing between items */
+  transition: all .2s ease-in-out;
+}
+.top-nav a:hover {
+  color:#555 !important;
+  text-decoration:none !important;
+  transform: scale(1.05);
+}
+.top-nav a.active {
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+}
+
+
+/* --- NAV layout: left-fixed logo + centered equal menu --- */
+.top-nav{
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px; width:auto; display:block; }
+@media (max-width:768px){ .top-nav .logo img{ height:34px; } }
+.top-nav ul{
+  display:flex; list-style:none; margin:0; padding:0; width:60%;
+}
+.top-nav ul li{ flex:1; text-align:center; }
+
+/* --- NAV typography & hover --- */
+.top-nav a,
+.top-nav a:visited,
+.top-nav a:active{
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color:#000 !important;
+  text-decoration:none !important;
+  text-transform: uppercase !important;
+  transition: all .2s ease-in-out;
+}
+.top-nav a:hover{
+  color:#555 !important;
+  text-decoration:none !important;
+  transform: scale(1.05);
+}
+.top-nav a.active{
+  font-weight:800 !important;
+  text-decoration:underline !important;
+}
+/* prevent content underlap */
+.page-offset{ height:64px; }
+@media (max-width:768px){ .page-offset{ height:56px; } }
+
+
+/* === NAV HEIGHT & LAYOUT UNIFY (authoritative) === */
+.top-nav{
+  height:64px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  position:fixed; top:0; left:0; right:0;
+  background:rgba(255,255,255,0.85) !important;
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  padding:0 !important;
+  z-index:3000 !important;
+}
+.top-nav .logo{ position:absolute; left:20px; display:flex; align-items:center; }
+.top-nav .logo img{ height:40px !important; width:auto; display:block; }
+.top-nav ul{ display:flex; list-style:none; margin:0; padding:0; width:60%; }
+.top-nav ul li{ flex:1; text-align:center; }
+
+.page-offset{ height:64px !important; }
+@media (max-width:768px){
+  .top-nav{ height:56px !important; }
+  .top-nav .logo img{ height:34px !important; }
+  .page-offset{ height:56px !important; }
+}
+
+</style>
+<link rel="stylesheet" href="assets/alov.css?v=2">
+</head>
+<body class="work-page">
+
+    <!-- 상단 네비 -->
+    <nav class="top-nav">
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="ALOV Logo">
+  </a>
+  <ul>
+    <li><a href="artists.html">ARTISTS</a></li>
+    <li><a href="work.html" class="active">DISCOGRAPHY</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+<div class="page-offset"></div>
+    <div class="offset"></div>
+
+    <!-- 섹션 -->
+    <section id="section1">2025</section>
+
+    <!-- 프로필 컨테이너 -->
+    <div class="profile-container">
+        <a href="https://youtu.be/UpMuBbh4O90?si=65hsxf7Iy_38Vq5W">
+            <div class="artist">
+                <img src="https://i.imgur.com/kDSyDhN.jpg" alt="Band Sustain - Shine is mine 썸네일">
+                <div class="overlay">Band Sustain - Shine is mine</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/RxyVD8V29V4?si=FLPBiogKRjFDefUv">
+            <div class="artist">
+                <img src="https://imgur.com/8zAicV2.jpg" alt="이온세 - 시작의 아이 [Cover] 썸네일">
+                <div class="overlay">이온세 - 시작의 아이 <br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/-bJ6itvd__U?si=XLLxWf-OGMJg3SeM">
+            <div class="artist">
+                <img src="https://imgur.com/hqu7yQj.jpg" alt="LUMINOUS DAY - 거꾸로 피는 꽃 Live 썸네일">
+                <div class="overlay">LUMINOUS DAY - 거꾸로 피는 꽃<br>[Official Live Clip]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/FiZyR6yZ6d4?si=NplZqhNhbi8h_TwH">
+            <div class="artist">
+                <img src="https://imgur.com/4oSXLzg.jpg" alt="ASH ISLAND - OST Band Cover 썸네일">
+                <div class="overlay">ASH ISLAND - OST<br>[Band Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/aPBpOzU0tTE?si=thyJJzdjS7xgvrD7">
+            <div class="artist">
+                <img src="https://imgur.com/2XLrtOS.jpg" alt="이온세 - Never Ending Story [Cover] 썸네일">
+                <div class="overlay">이온세 - Never Ending Story<br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/3A6SLbdLVsU?si=1MCWos1hkiupioCq">
+            <div class="artist">
+                <img src="https://imgur.com/NawrEzq.jpg" alt="Mu-Alcohol - 베텔기우스 [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - 베텔기우스<br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/7RBFu-lBatg?si=y_4Fbw_ub94sxGtw">
+            <div class="artist">
+                <img src="https://imgur.com/c193PKb.jpg" alt="이온세 - Marry Me [Cover] 썸네일">
+                <div class="overlay">이온세 - Marry Me<br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/J9KBH1cBh44?si=RXnCzs24Ud82z58k">
+            <div class="artist">
+                <img src="https://i.imgur.com/Bm2MsfU.jpg" alt="Mu-Alcohol - 스물다섯, 스물하나 [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - 스물다섯, 스물하나<br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/iv_oXrGKxC4?si=E2J6x4XHdeSI85Au">
+            <div class="artist">
+                <img src="https://i.imgur.com/aRxacHc.jpg" alt="DANTE (김승준) - Only You MV 썸네일">
+                <div class="overlay">DANTE (김승준) - Only You<br>(Official Music Video)</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/w32jWfGXLsY?si=ogZyZ_MXviMSJPvT">
+            <div class="artist">
+                <img src="https://i.imgur.com/12XyurT.jpg" alt="Songsion - All The Good Girls Go To Hell [Cover] 썸네일">
+                <div class="overlay">Songsion - All The Good Girls Go To Hell<br>[Cover]</div>
+            </div>
+        </a>
+        <a href="https://youtu.be/Z41ycP_2HRk?si=1FDkLx7y8TEehFsm">
+            <div class="artist">
+                <img src="https://i.imgur.com/snXThFc.jpg" alt="Mu-Alcohol - Boulevard of Broken Dreams [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Boulevard of Broken Dreams<br>[Cover]</div>
+            </div>
+        </a>
+    </div>
+
+    <section id="section2">2024</section>
+    
+    <!-- 프로필 컨테이너 -->
+    <div class="profile-container">
+        <a href="https://youtu.be/aOi9WQpLQL0?si=3VYq_n7oNc-NrcR2">
+            <div class="artist">
+                <img src="https://i.imgur.com/sMrTVHd.jpg" alt="Mu-Alcohol - Santa Tell Me [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Santa Tell Me<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/9YwxBe_W-o4?si=1LsvH8ROF1abwAug">
+            <div class="artist">
+                <img src="https://i.imgur.com/envaIoz.jpg" alt="Band Sustain - Singing 썸네일">
+                <div class="overlay">Band Sustain - Singing</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/9YwxBe_W-o4?si=1LsvH8ROF1abwAug">
+            <div class="artist">
+                <img src="https://i.imgur.com/qRSTH9V.jpg" alt="Mu-Alcohol - Champagne Supernova [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Champagne Supernova<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/6Yl-0gAxUMc?si=3jqVUP1txqdNapX4">
+            <div class="artist">
+                <img src="https://i.imgur.com/Us5itZw.jpg" alt="Mu-Alcohol - Ref:rain [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Ref:rain<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/HWFUnqFxmDU?si=kM2nmh2FROVp8z_I">
+            <div class="artist">
+                <img src="https://i.imgur.com/GXgdXSO.jpg" alt="Mu-Alcohol - Oni No Utage [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Oni No Utage<br>[Cover]</div>
+            </div>
+        </a>
+
+        <a href="https://youtu.be/g7lV4VuW2-k?si=9SgwX_Uf5EC5gJdq">
+            <div class="artist">
+                <img src="https://i.imgur.com/SyjUuwd.jpg" alt="Mu-Alcohol - Plastic Love [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Plastic Love<br>[Cover]</div>
+            </div>
+        </a>
+
+        <a href="https://youtu.be/OJa4SgT42Pk?si=EwaHPrvWALtDi1WJ">
+            <div class="artist">
+                <img src="https://i.imgur.com/o8Rkh9X.jpg" alt="Mu-Alcohol - Ao To Natsu [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Ao To Natsu<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/Wr2MKzZQNK0?si=Fqgnv1Xqt4Lk19WF">
+            <div class="artist">
+                <img src="https://i.imgur.com/GwWGTno.jpg" alt="Mu-Alcohol - Don’t Look Back In Anger [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Don’t Look Back In Anger<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/VSCS1QjJEhE?si=BfTo_OG-BMt_pD6C">
+            <div class="artist">
+                <img src="https://i.imgur.com/nZgUO0j.jpg" alt="Mu-Alcohol - Antifreeze [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Antifreeze<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/4h-pr6K9idI?si=IWrrMmm1jPGCJX9y">
+            <div class="artist">
+                <img src="https://i.imgur.com/pMpxmkW.jpg" alt="Mu-Alcohol - Cherry [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Cherry<br>[Cover]</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/1zdzlZnYVlw?si=aBcZjW4D1uI-7Co8">
+            <div class="artist">
+                <img src="https://i.imgur.com/XeJklyj.jpg" alt="Mu-Alcohol - Marigold [Cover] 썸네일">
+                <div class="overlay">Mu-Alcohol - Marigold<br>[Cover]</div>
+            </div>
+        </a>
+    </div>
+
+<footer>
+  <img src="images/logo.png" alt="ALOV Logo">
+  <div class="footer-text">
+    ⓒ 2024. ALOV all right reserved.<br>
+    ALOV (대표자: 임찬규)<br>
+    사업자번호: 121-30-66780<br>
+    서울특별시 마포구 독막로 40길 22
+  </div>
+</footer>
+    
+</body>
+</html>

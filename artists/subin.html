@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>권수빈 – ALOV</title>
+  <link rel="stylesheet" href="../assets/alov.css?v=2">
+  <style>
+    .card-wrap { max-width: 1100px; margin: 120px auto 60px; padding: 0 20px; }
+    .card { display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: start; }
+    .card img { width: 100%; height: 520px; object-fit: cover; background:#111; }
+    .meta h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 1px; }
+    .meta .role { display:inline-block; padding:6px 10px; border:1px solid #222; border-radius:999px; font-size:12px; letter-spacing:1px; }
+    .meta .bio { margin-top:16px; line-height:1.8; color:#444; }
+    .meta .grid { margin-top:22px; display:grid; grid-template-columns: 120px 1fr; gap:10px 16px; font-size:14px; }
+    .backlinks { display:flex; justify-content:space-between; align-items:center; margin: 30px 0; }
+    .backlinks a { text-decoration:none; color:#000; font-weight:600; letter-spacing:1px; }
+    @media (max-width: 900px) {
+      .card { grid-template-columns: 1fr; }
+      .card img { height: 340px; }
+      .backlinks { flex-direction:column; gap:12px; align-items:flex-start; }
+    }
+    .footer { margin-top: 60px; }
+  </style>
+</head>
+<body class="artists-page">
+  <nav class="top-nav">
+    <a href="../index.html" class="logo"><img src="../images/logo.png" alt="ALOV Logo"></a>
+    <ul>
+      <li><a href="../artists.html" class="active">ARTISTS</a></li>
+      <li><a href="../work.html">DISCOGRAPHY</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+  <div class="page-offset"></div>
+
+  <div class="card-wrap">
+    <div class="backlinks">
+      <a href="../artists.html">← BACK TO ARTISTS</a>
+      <span style="opacity:.6; font-size:12px;">Profile ID: subin</span>
+    </div>
+    <div class="card">
+      <img src="https://i.imgur.com/YBuoRLg.jpg" alt="권수빈">
+      <div class="meta">
+        <h1>권수빈</h1>
+        <span class="role">Head of Visual</span>
+        <div class="bio">
+          간단 소개를 여기에 적어주세요. 주요 작업, 관심 분야, 크레딧 등을 2~3문장으로.
+        </div>
+        <div class="grid">
+          <div>Role</div><div>Head of Visual</div>
+          <div>Email</div><div>hello@alov.co (예시)</div>
+          <div>Instagram</div><div>@subin (예시)</div>
+          <div>Credits</div><div>대표 참여작 2~3개 요약 (예시)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <img src="../images/logo.png" alt="ALOV Logo" class="footer-logo">
+      <div class="footer-right">
+        <p>ⓒ 2024. ALOV all right reserved.</p>
+        <p>ALOV (대표자: 임찬규)</p>
+        <p>사업자번호: 121-30-66780</p>
+        <p>서울특별시 마포구 독막로 40길 22</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
